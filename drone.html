@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interceptor Drone, Matthew Gunderson</title>
+<meta name="description" content="Matthew Gunderson's CFD drag study and adapted X-frame CAD for a team interceptor drone, in pictures.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://matt-gunderson.github.io/drone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Interceptor Drone: CFD drag study and X-frame CAD">
+<meta property="og:description" content="My CFD drag study and adapted X-frame CAD for our team's interceptor drone.">
+<meta property="og:url" content="https://matt-gunderson.github.io/drone.html">
+<meta property="og:image" content="https://matt-gunderson.github.io/images/drone-model-card.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c46b6'/%3E%3Cpath d='M3 18h26c10 0 14 4 32 4M3 46h26c10 0 14-4 32-4' fill='none' stroke='white' stroke-opacity='.55' stroke-width='3'/%3E%3Cellipse cx='38' cy='32' rx='17' ry='7.5' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M3 32h18' stroke='%23ff5a1f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="index.html">Matthew Gunderson</a>
+    <a class="back" href="index.html#projects">All projects</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-title">
+    <div class="wrap">
+      <h1>Interceptor Drone</h1>
+      <p>My CFD drag study and adapted X-frame CAD for our team's interceptor drone.</p>
+    </div>
+  </div>
+
+  <div class="wrap gallery">
+    <div class="row">
+      <figure class="reveal" style="--r: 0.968">
+        <a href="images/drone-model.jpg"><img src="images/drone-model.jpg" width="602" height="622" style="view-transition-name: v-drone" alt="CAD model of the drone: a cylindrical body with a clear green nose cone and four swept arms ending in flat motor pads"></a>
+        <figcaption>My CAD model of our interceptor drone.</figcaption>
+      </figure>
+      <figure class="reveal" style="--r: 1.776">
+        <a href="images/drone-frame-cad.jpg"><img src="images/drone-frame-cad.jpg" width="1009" height="568" alt="SolidWorks model of a flat quadcopter X-frame: a center plate with a round cutout and four lattice arms ending in motor mounts"></a>
+        <figcaption>The X-frame I adapted from a GrabCAD model, scaled to a 3&nbsp;in plate with 5&nbsp;in arms.</figcaption>
+      </figure>
+    </div>
+
+    <div class="row">
+      <figure class="reveal">
+        <a href="images/drone-cfd-trajectories.jpg"><img src="images/drone-cfd-trajectories.jpg" width="1290" height="434" loading="lazy" alt="SolidWorks Flow Simulation view of flow trajectories passing a slender finned drone body inside the computational domain, colored by velocity"></a>
+        <figcaption>Flow trajectories around the drone at a 50&nbsp;mph test condition in SolidWorks Flow Simulation.</figcaption>
+      </figure>
+    </div>
+
+    <div class="row narrow">
+      <figure class="reveal" style="--r: 0.701">
+        <a href="images/drone-cfd-baseline.jpg"><img src="images/drone-cfd-baseline.jpg" width="607" height="866" loading="lazy" alt="Baseline run: a convergence plot of normal force flattening out, above a velocity cut plot showing a slow wake behind the body"></a>
+        <figcaption>Baseline: the slow wake where the flow separates behind the tail.</figcaption>
+      </figure>
+      <figure class="reveal" style="--r: 0.685">
+        <a href="images/drone-cfd-truncated.jpg"><img src="images/drone-cfd-truncated.jpg" width="599" height="875" loading="lazy" alt="Truncated-tail run: the same convergence plot and velocity cut plot after shortening the tail"></a>
+        <figcaption>Truncated tail, same mesh settings and flow conditions: about 8% less predicted drag.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <nav class="next wrap" aria-label="Next project">
+    <a href="atlas.html">Next project: Atlas Assembly</a>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <ul>
+      <li><a href="mailto:mgunderson512@gmail.com">mgunderson512@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/matthew-gunderson" target="_blank" rel="noopener">linkedin.com/in/matthew-gunderson</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

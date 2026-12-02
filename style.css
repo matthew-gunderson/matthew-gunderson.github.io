@@ -1,0 +1,272 @@
+/*
+  Matthew Gunderson, engineering portfolio.
+  A picture supplement to the resume: each project is a title, one sentence,
+  and photos with one-line captions. Contact sits at the bottom of every page.
+  Surface: light engineering paper with a faint drafting grid that stays put while
+  the page scrolls; the contact band at the bottom is the same grid as a blueprint.
+  Motion: pictures below the fold wipe in left to right as they scroll into view;
+  pages cross-fade, and a project's cover picture carries over from the home page.
+  Type: Barlow Semi Condensed for names and headings, Barlow for text.
+*/
+
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --paper: #f3f5f8;
+  --ink: #1b1f24;
+  --muted: #4f5964;
+  --rule: #d0d6dd;
+  --blue: #0c46b6;
+  --on-blue: #ffffff;
+  --grid: rgb(12 70 182 / 0.045);
+  --grid-major: rgb(12 70 182 / 0.085);
+  --blueprint: #0b3a99;
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --text: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap: 1120px;
+  --gutter: max(5vw, 20px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #13161a;
+    --ink: #e7e9ec;
+    --muted: #a3abb4;
+    --rule: #343a42;
+    --blue: #86aaff;
+    --on-blue: #0b1530;
+    --grid: rgb(134 170 255 / 0.05);
+    --grid-major: rgb(134 170 255 / 0.09);
+    --blueprint: #0e2a66;
+    color-scheme: dark;
+  }
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+/* The drafting grid: fixed behind everything, so the page glides over it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: 50% 0;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+p, figcaption { margin: 0; text-wrap: pretty; }
+ul { margin: 0; padding: 0; list-style: none; }
+figure { margin: 0; }
+
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  padding: 10px 14px; background: var(--ink); color: var(--paper);
+  font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 18px 12px;
+  border-radius: 3px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.btn:hover { background: color-mix(in srgb, var(--blue) 82%, var(--ink)); }
+
+/* Home: intro */
+.intro { padding-block: clamp(44px, 8vw, 104px) clamp(40px, 6vw, 80px); }
+.intro .wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 56px);
+}
+.portrait { width: clamp(132px, 19vw, 248px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.intro h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 700; line-height: 0.95; letter-spacing: -0.01em; }
+.intro p {
+  margin-top: clamp(12px, 1.6vw, 20px);
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: clamp(19px, 1.9vw, 24px);
+  line-height: 1.4;
+}
+
+/* Home: projects */
+.projects { padding-bottom: clamp(56px, 8vw, 104px); }
+.projects h2 { padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--rule); font-size: clamp(28px, 3vw, 38px); }
+.cards {
+  margin-top: clamp(22px, 2.6vw, 32px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 44px);
+}
+.card { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.card .frame { align-self: stretch; overflow: hidden; background: var(--paper); outline: 1px solid var(--rule); outline-offset: -1px; }
+.card .frame img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card h3 { margin-top: 18px; font-size: clamp(24px, 2.3vw, 30px); }
+.card p { flex: 1 0 auto; margin-top: 8px; max-width: 44ch; color: var(--muted); }
+.card .btn { margin-top: 18px; }
+.card .btn::after { content: ""; position: absolute; inset: 0; }   /* the whole card opens the project */
+.card:hover .btn { background: color-mix(in srgb, var(--blue) 82%, var(--ink)); }
+
+/* Project pages */
+.top { border-bottom: 1px solid var(--rule); }
+.top .wrap {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 6px 24px; padding-block: 16px;
+}
+.top .home { color: var(--ink); font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; }
+.top .home:hover { text-decoration: underline; }
+.top .back { font-weight: 500; }
+
+.page-title { padding-block: clamp(36px, 6vw, 72px) clamp(26px, 3.4vw, 40px); }
+.page-title h1 { font-size: clamp(40px, 5.4vw, 72px); font-weight: 700; letter-spacing: -0.005em; }
+.page-title p {
+  margin-top: 12px;
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: clamp(19px, 1.8vw, 22px);
+  line-height: 1.4;
+}
+
+/* Rows of pictures. Each figure's --r is its width / height, so every picture in a row is the same height. */
+.gallery { display: grid; gap: clamp(36px, 5vw, 60px); padding-bottom: clamp(52px, 7vw, 88px); }
+.row { display: flex; align-items: flex-start; gap: clamp(16px, 2.4vw, 28px); }
+.row > figure { flex: var(--r, 1) 1 0%; min-width: 0; }
+.row.narrow { max-width: 880px; }
+figure > a { display: block; cursor: zoom-in; }
+figure img { width: 100%; outline: 1px solid var(--rule); outline-offset: -1px; }
+figure.crop img { aspect-ratio: 16 / 9; object-fit: cover; }
+figure figcaption { margin-top: 10px; max-width: 60ch; color: var(--muted); font-size: 16px; line-height: 1.45; }
+
+.next { padding-block: 26px clamp(48px, 7vw, 80px); border-top: 1px solid var(--rule); }
+.next a { font-family: var(--display); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; }
+
+/* Contact, at the bottom of every page: the drafting grid as a blueprint */
+.contact {
+  padding-block: clamp(40px, 6vw, 64px);
+  background-color: var(--blueprint);
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: 50% 0;
+  color: #ffffff;
+}
+.contact h2 { font-size: clamp(26px, 2.6vw, 32px); }
+.contact ul { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 19px; }
+.contact a { color: #ffffff; overflow-wrap: anywhere; }
+.contact :focus-visible { outline-color: #ffffff; }
+
+/* Picture viewer (built by site.js) */
+.viewing { overflow: hidden; }
+.viewer {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent; color: #e7e9ec;
+}
+.viewer::backdrop { background: rgb(10 14 20 / 0.92); }
+.viewer[open] { display: flex; align-items: center; justify-content: center; }
+.viewer figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 94vw; }
+.viewer img { width: auto; max-width: 94vw; max-height: 82vh; outline: none; background: #ffffff; cursor: zoom-out; }
+.viewer figcaption { margin: 0; max-width: 70ch; color: #e7e9ec; font-size: 16px; text-align: center; }
+.viewer .close {
+  position: fixed; top: 14px; right: 14px;
+  padding: 9px 14px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 3px;
+  background: rgb(255 255 255 / 0.08); color: #ffffff;
+  font: 600 15px/1.2 var(--text); cursor: pointer;
+}
+.viewer .close:hover { background: rgb(255 255 255 / 0.18); }
+.viewer .close:focus-visible { outline-color: #ffffff; }
+
+/* Motion, only for people who haven't asked to reduce it */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Pages cross-fade; a project's cover picture carries over from its card. */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; }
+
+  /* Cards: the picture eases in a little on hover. */
+  .card .frame img { transition: transform 0.6s var(--ease); }
+  .card:hover .frame img { transform: scale(1.03); }
+
+  /* Scroll reveal. site.js marks only what starts below the fold as .pending,
+     so nothing on screen at load is ever hidden, and nothing hides without JS. */
+  .reveal.pending img { clip-path: inset(0 100% 0 0); }
+  .reveal.pending :is(h3, p, figcaption) { opacity: 0; transform: translateY(10px); }
+  .reveal.pending .btn { opacity: 0; }
+  .reveal.pending.in img {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.9s var(--ease) var(--delay, 0s), transform 0.6s var(--ease);
+  }
+  .reveal.pending.in :is(h3, p, figcaption) {
+    opacity: 1; transform: none;
+    transition: opacity 0.6s ease calc(var(--delay, 0s) + 0.3s), transform 0.6s var(--ease) calc(var(--delay, 0s) + 0.3s);
+  }
+  .reveal.pending.in .btn { opacity: 1; transition: opacity 0.6s ease calc(var(--delay, 0s) + 0.45s), background-color 0.2s; }
+
+  .viewer[open] figure { animation: viewer-in 0.22s var(--ease); }
+  @keyframes viewer-in { from { opacity: 0; transform: scale(0.98); } }
+}
+
+@media (max-width: 760px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .row { flex-direction: column; gap: clamp(36px, 5vw, 60px); }
+  .row > figure { flex: none; width: 100%; }
+}
+@media (max-width: 600px) {
+  .intro .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  body::before { display: none; }
+  .skip, .btn, .next, .top .back { display: none; }
+  body { font-size: 12pt; background: #ffffff; }
+  a { color: inherit; text-decoration: none; }
+  .contact { background: none; color: inherit; }
+  .contact a { color: inherit; }
+  .reveal img, .reveal :is(h3, p, figcaption) { clip-path: none !important; opacity: 1 !important; transform: none !important; }
+  figure, .card { break-inside: avoid; }
+}
