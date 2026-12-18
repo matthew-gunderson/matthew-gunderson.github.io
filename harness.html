@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver Harness Mounts, Matthew Gunderson</title>
+<meta name="description" content="Matthew Gunderson's placement and strength analysis of the six driver harness mounts on a Formula SAE Electric car.">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13161a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://matthew-gunderson.github.io/harness.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Driver Harness Mounts: placement and strength analysis">
+<meta property="og:description" content="My placement and strength analysis of the six driver harness mounts on our Formula SAE Electric car.">
+<meta property="og:url" content="https://matthew-gunderson.github.io/harness.html">
+<meta property="og:image" content="https://matthew-gunderson.github.io/images/harness-card.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c46b6'/%3E%3Cpath d='M3 18h26c10 0 14 4 32 4M3 46h26c10 0 14-4 32-4' fill='none' stroke='white' stroke-opacity='.55' stroke-width='3'/%3E%3Cellipse cx='38' cy='32' rx='17' ry='7.5' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M3 32h18' stroke='%23ff5a1f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="index.html">Matthew Gunderson</a>
+    <a class="back" href="index.html#projects">All projects</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-title">
+    <div class="wrap">
+      <h1>Driver Harness Mounts</h1>
+      <p>My placement and strength analysis of the six driver harness mounts, where hand calcs caught a bending case the FEA couldn't show.</p>
+      <p class="meta">Anteater Electric Racing (Formula SAE Electric)&nbsp;| Human&nbsp;Factors&nbsp;Engineer&nbsp;| September&nbsp;2026&nbsp;–&nbsp;Present</p>
+    </div>
+  </div>
+
+  <div class="wrap gallery">
+    <div class="row">
+      <figure class="crop reveal">
+        <a href="images/harness-closeup.jpg"><img src="images/harness-closeup.jpg" width="1575" height="1013" fetchpriority="high" style="view-transition-name: v-harness" alt="Close-up CAD view of two welded lap belt tabs on the lower side rails and two anti-submarine inserts in the floor cross tube, each with a teardrop-shaped harness bracket, all in red"></a>
+        <figcaption>Lap belt tabs and anti-submarine inserts (red) with the Schroth harness brackets. Chassis by teammates.</figcaption>
+      </figure>
+    </div>
+
+    <section class="story">
+      <h2>Problem and constraints</h2>
+      <p>Our Schroth 6-point harness needs two lap, two anti-submarine and two shoulder mounts on a new chassis. The FSAE rules require each mount to hold 15&nbsp;kN before failure, lap belts at 60–80° for our reclined seat and shoulder belts 175–235&nbsp;mm apart, all fitted around a 95th-percentile driver.</p>
+    </section>
+
+    <section class="story">
+      <h2>My contribution</h2>
+      <ul>
+        <li>Placed all six mounts in the master CAD around a 95th-percentile driver.</li>
+        <li>Set the lap belts at 70–76° and the shoulder belts 200&nbsp;mm apart.</li>
+        <li>Designed welded tube inserts for the anti-submarine belts.</li>
+        <li>Located the shoulder belts on the shoulder bar with Ruland shaft collars.</li>
+        <li>Ran FEA and hand calcs on the lap belt tab; presented at our design review.</li>
+        <li>Built the harness bill of materials, sourced from McMaster-Carr and Motion.</li>
+      </ul>
+    </section>
+
+    <div class="row">
+      <figure class="reveal">
+        <a href="images/harness-overview.jpg"><img src="images/harness-overview.jpg" width="1098" height="732" loading="lazy" alt="CAD view of the steel tube chassis around the cockpit with the six harness mounts in red: four shaft collars on the shoulder bar behind the seat, two lap belt tabs on the lower side rails and two anti-submarine inserts in the floor cross tube"></a>
+        <figcaption>All six harness mounts (red) I placed in the master CAD. Chassis by teammates.</figcaption>
+      </figure>
+    </div>
+
+    <section class="story">
+      <h2>Key decisions</h2>
+      <ul>
+        <li><strong>Anti-submarine belts on welded inserts</strong> at a floor tube joint, not a tab.</li>
+        <li><strong>Wrapped shoulder belts,</strong> with clamp collars holding the 200&nbsp;mm spacing.</li>
+        <li><strong>Single lap tab kept:</strong> simpler to build, used last year, meets the 15&nbsp;kN rule.</li>
+        <li><strong>Two-tab mount designed</strong> as the upgrade that removes the bending.</li>
+      </ul>
+    </section>
+
+    <section class="story">
+      <h2>Analysis</h2>
+      <p>I checked the 1/8&nbsp;in 4130 lap belt tab with an M10 bolt at the 15&nbsp;kN rules load. Tear-out, net section, bearing and bolt shear all hold above 15&nbsp;kN at ultimate strength (26–54&nbsp;kN), but the off-center pull bends the tab at the weld, with first yield near 7&nbsp;kN. My tab-only FEA couldn't show that bending. It shows local yielding at the hole edge near 9&nbsp;kN instead: a stress concentration, not a failure.</p>
+    </section>
+
+    <div class="row narrow">
+      <figure class="reveal" style="--r: 1.569">
+        <a href="images/harness-fea.jpg"><img src="images/harness-fea.jpg" width="1020" height="650" loading="lazy" alt="SolidWorks Simulation von Mises stress plot of the lap belt tab: low stress across the plate and a red band at the sides of the bolt hole, peak 798 MPa against a 460 MPa yield strength"></a>
+        <figcaption>FEA at 15&nbsp;kN: local yielding at the hole edge near 9&nbsp;kN from stress concentration.</figcaption>
+      </figure>
+      <figure class="reveal" style="--r: 0.773">
+        <a href="images/harness-hand-calc.jpg"><img src="images/harness-hand-calc.jpg" srcset="images/harness-hand-calc-800.jpg 800w, images/harness-hand-calc.jpg 1275w" sizes="(max-width: 700px) 92vw, 281px" width="1275" height="1650" loading="lazy" alt="My handwritten one-page hand calc: given values, side and front free body diagrams of the tab, five check equations, a results table and the conclusion"></a>
+        <figcaption>My handwritten hand calc (click to enlarge). Off-center bending governs.</figcaption>
+      </figure>
+    </div>
+
+    <div class="story">
+      <div class="table">
+        <table>
+          <caption>Lap belt tab checks at 15&nbsp;kN</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Stress (MPa)</th><th scope="col">Safety factor (yield)</th><th scope="col">First yield (kN)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bearing</th><td>472</td><td>0.97</td><td>14.6</td></tr>
+            <tr><th scope="row">Tear-out</th><td>155</td><td>1.71</td><td>25.7</td></tr>
+            <tr><th scope="row">Net section</th><td>155</td><td>2.97</td><td>44.5</td></tr>
+            <tr class="key"><th scope="row">Off-center bending at weld</th><td>949</td><td>0.48</td><td>7.3</td></tr>
+            <tr><th scope="row">FEA peak at hole edge</th><td>798</td><td>0.58</td><td>8.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Bolt shear and bending: safety factor 1.5 or higher. <a href="files/lap-belt-tab-hand-calc.pdf">Full hand calc (PDF)</a></p>
+    </div>
+
+    <section class="story">
+      <h2>Result</h2>
+      <p>All six mounts are placed in the master CAD, and the harness section of our rules-compliance spreadsheet is complete. The team is finalizing the design for manufacture.</p>
+    </section>
+
+    <section class="story">
+      <h2>What I'd do differently</h2>
+      <p>I'd hand-check every load path before running FEA, since the bending came from where the belt fitting sits and my tab-only model couldn't show it. I'd also model the bolt and fitting with contact, and run a mesh convergence study at the hole from the start.</p>
+    </section>
+  </div>
+
+  <nav class="next wrap" aria-label="Next project">
+    <a href="drone.html">Next project: Interceptor Drone</a>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <ul role="list">
+      <li><a href="mailto:mgunderson512@gmail.com">mgunderson512@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/matthew-gunderson" target="_blank" rel="noopener">linkedin.com/in/matthew-gunderson</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T02:05:00Z",
+  "title": "Design System: Matthew Gunderson, Engineering Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "drafting-blue": { "role": "primary", "displayName": "Drafting Blue", "canonical": "#0c46b6", "tonalRamp": ["#0a1f4d", "#0b2f78", "#0c46b6", "#2d63c9", "#5a87d9", "#8fb0e8", "#c2d4f4", "#e9f0fc"] },
+      "blueprint": { "role": "primary", "displayName": "Blueprint", "canonical": "#0b3a99", "tonalRamp": ["#061a45", "#08266a", "#0b3a99", "#2a57b0", "#5378c4", "#86a1d8", "#bccbeb", "#e6ecf8"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#f3f5f8", "tonalRamp": ["#1b1f24", "#2f353c", "#4f5964", "#78828d", "#a3abb4", "#d0d6dd", "#e6eaef", "#f3f5f8"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1b1f24", "tonalRamp": ["#1b1f24", "#2f353c", "#4f5964", "#78828d", "#a3abb4", "#d0d6dd", "#e6eaef", "#f3f5f8"] },
+      "muted-graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#4f5964", "tonalRamp": ["#1b1f24", "#2f353c", "#4f5964", "#78828d", "#a3abb4", "#d0d6dd", "#e6eaef", "#f3f5f8"] },
+      "rule-grey": { "role": "neutral", "displayName": "Rule Grey", "canonical": "#d0d6dd", "tonalRamp": ["#1b1f24", "#2f353c", "#4f5964", "#78828d", "#a3abb4", "#d0d6dd", "#e6eaef", "#f3f5f8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name on the home page only." },
+      "headline": { "displayName": "Headline", "purpose": "Project page titles." },
+      "title": { "displayName": "Title", "purpose": "Card titles and section headings." },
+      "lede": { "displayName": "Lede", "purpose": "The one sentence under a title." },
+      "body": { "displayName": "Body", "purpose": "Running text." },
+      "caption": { "displayName": "Caption", "purpose": "One line under each picture." },
+      "label": { "displayName": "Label", "purpose": "Buttons." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.22, 0.61, 0.36, 1)", "purpose": "All transitions." },
+      { "name": "reveal-wipe", "value": "clip-path 0.9s", "purpose": "Pictures below the fold wipe in left to right." },
+      { "name": "card-lift", "value": "transform 0.6s, scale 1.03", "purpose": "Card picture on hover." },
+      { "name": "viewer-in", "value": "0.22s fade and scale from 0.98", "purpose": "Picture viewer opening." }
+    ],
+    "breakpoints": [
+      { "name": "cards-stack", "value": "760px" },
+      { "name": "rows-stack", "value": "700px" },
+      { "name": "intro-stack", "value": "600px" }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "View-project button on cards.", "html": "<a class=\"ds-btn\" href=\"#\">View project</a>", "css": ".ds-btn{display:inline-block;padding:11px 18px 12px;border-radius:3px;background:#0c46b6;color:#fff;font:600 16px/1.2 Barlow,system-ui,sans-serif;text-decoration:none}.ds-btn:hover{background:color-mix(in srgb,#0c46b6 82%,#1b1f24)}.ds-btn:focus-visible{outline:3px solid #0c46b6;outline-offset:3px}.ds-btn:active{background:#0b3a99}" },
+    { "name": "Project Card", "kind": "card", "refersTo": "project-card", "description": "Home page project card.", "html": "<div class=\"ds-card\"><div class=\"ds-frame\"></div><h3>Driver Harness Mounts</h3><p>Placement and strength analysis of six harness mounts.</p><a class=\"ds-btn\" href=\"#\">View project</a></div>", "css": ".ds-card{display:flex;flex-direction:column;align-items:flex-start;max-width:360px;font:400 18px/1.55 Barlow,system-ui,sans-serif;color:#1b1f24}.ds-frame{align-self:stretch;aspect-ratio:3/2;background:#d0d6dd;outline:1px solid #d0d6dd;outline-offset:-1px}.ds-card h3{margin:18px 0 0;font:600 26px/1.05 'Barlow Semi Condensed','Arial Narrow',sans-serif}.ds-card p{margin:8px 0 0;color:#4f5964}.ds-btn{margin-top:18px;display:inline-block;padding:11px 18px 12px;border-radius:3px;background:#0c46b6;color:#fff;font:600 16px/1.2 Barlow,system-ui,sans-serif;text-decoration:none}.ds-btn:hover{background:color-mix(in srgb,#0c46b6 82%,#1b1f24)}.ds-btn:focus-visible{outline:3px solid #0c46b6;outline-offset:3px}" },
+    { "name": "Figure", "kind": "custom", "refersTo": "figure", "description": "Hairlined picture with a one-line caption.", "html": "<figure class=\"ds-fig\"><div class=\"ds-img\"></div><figcaption>The six harness mounts (red) I placed in the master CAD.</figcaption></figure>", "css": ".ds-fig{margin:0;max-width:480px}.ds-img{aspect-ratio:4/3;background:#e6eaef;outline:1px solid #d0d6dd;outline-offset:-1px}.ds-fig figcaption{margin-top:10px;color:#4f5964;font:400 16px/1.45 Barlow,system-ui,sans-serif}" },
+    { "name": "Top Bar", "kind": "nav", "description": "Name and back link above project pages.", "html": "<header class=\"ds-top\"><a class=\"ds-home\" href=\"#\">Matthew Gunderson</a><a class=\"ds-back\" href=\"#\">All projects</a></header>", "css": ".ds-top{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid #d0d6dd;font-family:Barlow,system-ui,sans-serif}.ds-home{color:#1b1f24;font:600 22px/1 'Barlow Semi Condensed','Arial Narrow',sans-serif;text-decoration:none}.ds-home:hover{text-decoration:underline}.ds-back{color:#0c46b6;font-weight:500}.ds-back:focus-visible,.ds-home:focus-visible{outline:3px solid #0c46b6;outline-offset:3px}" },
+    { "name": "Contact Band", "kind": "custom", "refersTo": "contact-band", "description": "Blueprint footer on every page.", "html": "<footer class=\"ds-contact\"><h2>Contact</h2><a href=\"#\">mgunderson512@gmail.com</a></footer>", "css": ".ds-contact{padding:48px 24px;background-color:#0b3a99;background-image:linear-gradient(to right,rgb(255 255 255/.11) 1px,transparent 1px),linear-gradient(to bottom,rgb(255 255 255/.11) 1px,transparent 1px),linear-gradient(to right,rgb(255 255 255/.05) 1px,transparent 1px),linear-gradient(to bottom,rgb(255 255 255/.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:#fff;font-family:Barlow,system-ui,sans-serif}.ds-contact h2{margin:0;font:600 30px/1.05 'Barlow Semi Condensed','Arial Narrow',sans-serif}.ds-contact a{display:inline-block;margin-top:12px;color:#fff;font-size:19px}.ds-contact a:focus-visible{outline:3px solid #fff;outline-offset:3px}" }
+  ],
+  "narrative": {
+    "northStar": "The Drafting Sheet",
+    "overview": "The site is a sheet of engineering paper with the work pinned to it. A faint drafting grid sits fixed behind every page, so the pictures glide over it as you scroll. The work leads: each project is a title, one sentence, and pictures with one-line captions. Chrome stays quiet so CAD, simulation plots, drawings and built parts carry the page.\n\nThe bottom of every page turns the same grid into a blueprint: a Drafting Blue band with white grid lines that holds the contact links. That band is the one saturated field on the page.",
+    "keyCharacteristics": ["Light paper ground with a fixed two-weight drafting grid (24px minor, 120px major).", "Condensed engineering lettering for names and headings, plain Barlow for text.", "Pictures framed by a 1px hairline, never shadowed.", "One accent colour, Drafting Blue, for links, buttons and the blueprint band."],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Drafting Blue is the only accent. Nothing else on the page is saturated except the pictures themselves.", "section": "colors" },
+      { "name": "The Fixed Grid Rule", "body": "The drafting grid (Drafting Blue at 4.5% minor, 8.5% major) is fixed to the viewport behind the page and never scrolls with content.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "Every picture gets a 1px Rule Grey outline inset by 1px; nothing gets a drop shadow.", "section": "elevation" }
+    ],
+    "dos": ["Do keep each project to a title, one sentence and captioned pictures.", "Do frame every picture with the 1px Rule Grey hairline.", "Do use Drafting Blue (#0c46b6) for links and buttons only, and Blueprint (#0b3a99) for the contact band only.", "Do keep motion gentle (cubic-bezier(0.22, 0.61, 0.36, 1)) and off under reduced motion."],
+    "donts": ["Don't add drop shadows, gradients or rounded picture corners.", "Don't add a second accent colour.", "Don't scroll the drafting grid with the page."]
+  }
+}
